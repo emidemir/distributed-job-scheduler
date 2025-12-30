@@ -1,3 +1,7 @@
+# Mistakes I made: 
+# -> I forget to add the redis and celery into the same network 'djangonetwork' so that celery couldn't reach to the database
+# -> 
+
 name: workflowexecuter
 
 services:
@@ -43,6 +47,8 @@ services:
   # 3. Redis
   redis:
     image: redis:7-alpine
+    networks:
+      - djangonetwork
 
   # 4. Celery
   celery:
@@ -61,6 +67,8 @@ services:
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
       - CELERY_TIMEZONE=UTC
+    networks:
+      - djangonetwork
   # 5. Celery Beat
   celery-beat:
     build: .
@@ -73,6 +81,8 @@ services:
       - DB_HOST=db
       - CELERY_BROKER_URL=redis://redis:6379/0
       - CELERY_RESULT_BACKEND=redis://redis:6379/1
+    networks:
+      - djangonetwork
 
 
 networks:

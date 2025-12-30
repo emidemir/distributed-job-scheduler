@@ -6,8 +6,11 @@ def fifo_scheduler():
     print("----------FIFO SCHEDULE ENTERED----------\n")
     # Change status of Received objects as Pending
     # Bulk update: https://stackoverflow.com/a/12661327/17799171
-    # received_tasks = Task.objects.filter(status = "Received").update(status = 'Pending').save()
+    received_tasks = Task.objects.filter(status = "Received")
+    print(received_tasks)
+    received_tasks.update(status = 'Pending')
 
-    # pending_tasks = Task.objects.filter(status = "Pending").order_by('created_at').save()
+    pending_tasks = Task.objects.filter(status = "Pending")
+    print(pending_tasks)
     
     print("----------pending tasks ordered----------\n")

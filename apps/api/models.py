@@ -25,12 +25,12 @@ class Task(models.Model):
     
     status = models.CharField(choices=Status.choices, max_length=10, default=Status.RECEIVED)
 
-    class Task(models.TextChoices):
+    class TaskType(models.TextChoices):
         SLEEP = 'Sleep'
         PRINT_MESSAGE = 'Print Message'
         ADD = 'Add'
     
-    task = models.CharField(max_length=20, choices=Task.choices)    # Function name 
+    task = models.CharField(max_length=20, choices=TaskType.choices, default=TaskType.SLEEP)    # Function name 
 
     task_parameters = models.JSONField()                            # Function parameters
     task_description = models.TextField()                           # IDK, just saw this online
