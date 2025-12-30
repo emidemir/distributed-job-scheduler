@@ -62,17 +62,17 @@ services:
       - CELERY_RESULT_BACKEND=redis://redis:6379/0
       - CELERY_TIMEZONE=UTC
   # 5. Celery Beat
-  # celery-beat:
-  #   build: .
-  #   command: celery -A workflowexecuter beat -l info
-  #   volumes:
-  #     - .:/app
-  #   env_file:
-  #     - .env
-  #   environment:
-  #     - DB_HOST=db
-  #     - CELERY_BROKER_URL=redis://redis:6379/0
-  #     - CELERY_RESULT_BACKEND=redis://redis:6379/1
+  celery-beat:
+    build: .
+    command: celery -A workflowexecuter beat -l info
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
 
 
 networks:

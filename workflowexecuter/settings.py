@@ -161,15 +161,17 @@ CELERY_TIMEZONE = 'UTC'
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 
-# You might get an error, read this link before please.
+# You might get an error with crontab, read this link before please. Basically use python-crontab instead of crontab
 # https://stackoverflow.com/a/70326800/17799171
+# BTW, this is how you use the celery beat to do a task. You can specify tasks to do in here.
+# For instance, task-first will run the task apps.rmanager.fifo_scheduler
 CELERY_BEAT_SCHEDULE = {
     'task-first': {
-        'task': 'app.tasks.one',
-        'schedule': timedelta(seconds=1)
+        'task': 'apps.rmanager.tasks.fifo_scheduler',
+        'schedule': timedelta(seconds=5)
     },
-  'task-second': {
-        'task': 'app.tasks.two',
-        'schedule': crontab(minute=0, hour='*/3,10-19')
-    }
+#   'task-second': {
+#         'task': 'app.tasks.two',
+#         'schedule': crontab(minute=0, hour='*/3,10-19')
+#     }
 }
