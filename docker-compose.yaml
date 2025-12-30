@@ -1,0 +1,80 @@
+name: workflowexecuter
+
+services:
+  # 1. Backend
+  backend:
+    build: .
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+    networks:
+      - djangonetwork
+    
+  # 2. Database
+  db: 
+    image: postgres:14.20-alpine3.23
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postgresql@14/data:rw
+    env_file:
+      - .env
+    # Mistakes I made (writing this for my future self):
+    # I write the creditential keys wrong (Instead of writing POSTGRES_USER, I just wrote USER and spent 2 hours debugging. I guess I'm dumb)
+    # Don't use -POSTGRES_USER=${...}. Instead, use "POSTGRES_USER:${...} (without '-' and with ':')"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - djangonetwork
+
+  # 3. Redis
+  redis:
+    image: redis:7-alpine
+
+  # 4. Celery
+  celery:
+    build: .
+    command: celery -A workflowexecuter worker -l INFO
+    hostname: celery-worker
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+      - redis
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - CELERY_TIMEZONE=UTC
+  # 5. Celery Beat
+  # celery-beat:
+  #   build: .
+  #   command: celery -A workflowexecuter beat -l info
+  #   volumes:
+  #     - .:/app
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     - DB_HOST=db
+  #     - CELERY_BROKER_URL=redis://redis:6379/0
+  #     - CELERY_RESULT_BACKEND=redis://redis:6379/1
+
+
+networks:
+  djangonetwork:
+    driver: bridge

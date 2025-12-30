@@ -1,0 +1,52 @@
+# ========== DJANGO IMPORTS ==========
+from django.db import models
+from django.utils import timezone
+from django.contrib.auth.models import User
+
+# ========== PYTHON IMPORTS ==========
+import uuid
+
+# ========== APP IMPORTS ==========
+from apps.worker.models import Worker
+
+
+class Task(models.Model):
+    uuid = models.UUIDField(primary_key=True, unique=True, null=False, blank=False, editable=False, default=uuid.uuid4)
+    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Status(models.TextChoices):
+        RECEIVED = "Received"
+        PENDING = "Pending"
+        QUEUED = "Queued"
+        PROCESSING = "Processing"
+        SUCCESS = "Success"
+        FAIL = "Fail"
+    
+    status = models.CharField(choices=Status.choices, max_length=10, default=Status.RECEIVED)
+
+    class Task(models.TextChoices):
+        SLEEP = 'Sleep'
+        PRINT_MESSAGE = 'Print Message'
+        ADD = 'Add'
+    
+    task = models.CharField(max_length=20, choices=Task.choices)    # Function name 
+
+    task_parameters = models.JSONField()                            # Function parameters
+    task_description = models.TextField()                           # IDK, just saw this online
+
+class ExecutionLog(models.Model):
+    id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4, null=False, blank=False)
+    worked_id = models.ForeignKey(Worker, on_delete=models.PROTECT)
+    task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
+
+    start_time = models.DateTimeField()
+    end_time = models.DateTimeField()
+
+    class ExecutionStatus(models.TextChoices):
+        PENDING="Pending"
+        RUNNING="Running"
+        FAILED="Failed"
+        SUCCESS="Success"
+    
+    status = models.CharField(choices=ExecutionStatus.choices)
