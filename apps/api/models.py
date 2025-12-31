@@ -7,7 +7,6 @@ from django.contrib.auth.models import User
 import uuid
 
 # ========== APP IMPORTS ==========
-from apps.worker.models import Worker
 
 
 class Task(models.Model):
@@ -37,7 +36,6 @@ class Task(models.Model):
 
 class ExecutionLog(models.Model):
     id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4, null=False, blank=False)
-    worked_id = models.ForeignKey(Worker, on_delete=models.PROTECT)
     task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
 
     start_time = models.DateTimeField()

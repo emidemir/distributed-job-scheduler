@@ -8,13 +8,11 @@ from django.core.validators import MaxValueValidator
 import uuid
 
 # ========== APP IMPORTS ==========
-from apps.worker.models import Worker
 from apps.api.models import Task
 
 # Create your models here.
 class ResourceAllocation(models.Model):
     id = models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, unique=True)
-    worker_id = models.ForeignKey(Worker, on_delete=models.CASCADE)
     task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
 
     start_time = models.DateTimeField()

@@ -53,7 +53,6 @@ INSTALLED_APPS = [
     'apps.api',
     'apps.monitoring',
     'apps.rmanager',
-    'apps.worker',
 ]
 
 MIDDLEWARE = [
@@ -167,7 +166,7 @@ CELERY_TASK_SERIALIZER = 'json'
 # For instance, task-first will run the task apps.rmanager.fifo_scheduler
 CELERY_BEAT_SCHEDULE = {
     'task-first': {
-        'task': 'apps.rmanager.tasks.fifo_scheduler',
+        'task': 'apps.rmanager.tasks.scheduler',
         'schedule': timedelta(seconds=5)
     },
 #   'task-second': {
