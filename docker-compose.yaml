@@ -53,7 +53,7 @@ services:
   # 4. Celery
   celery:
     build: .
-    command: celery -A workflowexecuter worker -l INFO
+    command: celery -A workflowexecuter worker -l INFO --concurrency=1
     hostname: celery-worker
     volumes:
       - .:/app

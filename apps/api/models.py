@@ -33,13 +33,15 @@ class Task(models.Model):
 
     task_parameters = models.JSONField()                            # Function parameters
     task_description = models.TextField()                           # IDK, just saw this online
+    return_value = models.JSONField(null=True)                               # Store the worker result
 
 class ExecutionLog(models.Model):
     id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4, null=False, blank=False)
-    task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
+    # https://stackoverflow.com/a/50666323/17799171
+    task_id = models.OneToOneField(Task, on_delete=models.CASCADE, related_name="log")
 
-    start_time = models.DateTimeField()
-    end_time = models.DateTimeField()
+    start_time = models.TimeField(null=True)
+    end_time = models.TimeField(null=True)
 
     class ExecutionStatus(models.TextChoices):
         PENDING="Pending"

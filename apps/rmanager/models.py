@@ -1,30 +1,30 @@
-# ========== DJANGO IMPORTS ==========
-from django.db import models
-from django.utils import timezone
-from django.contrib.auth.models import AbstractUser
-from django.core.validators import MaxValueValidator
+# # ========== DJANGO IMPORTS ==========
+# from django.db import models
+# from django.utils import timezone
+# from django.contrib.auth.models import AbstractUser
+# from django.core.validators import MaxValueValidator
 
-# ========== PYTHON IMPORTS ==========
-import uuid
+# # ========== PYTHON IMPORTS ==========
+# import uuid
 
-# ========== APP IMPORTS ==========
-from apps.api.models import Task
+# # ========== APP IMPORTS ==========
+# from apps.api.models import Task
 
-# Create your models here.
-class ResourceAllocation(models.Model):
-    id = models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, unique=True)
-    task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
+# # Create your models here.
+# class ResourceAllocation(models.Model):
+#     id = models.UUIDField(default=uuid.uuid4, editable=False, primary_key=True, unique=True)
+#     task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
 
-    start_time = models.DateTimeField()
-    end_time = models.DateTimeField()
+#     start_time = models.DateTimeField()
+#     end_time = models.DateTimeField()
 
-class JobSchedule(models.Model):
-    execution_time = models.DateTimeField()
-    task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
+# class JobSchedule(models.Model):
+#     execution_time = models.DateTimeField()
+#     task_id = models.ForeignKey(Task, on_delete=models.CASCADE)
 
-    class TaskScheduleStatus(models.TextChoices):
-        IN_QUEUE = "In queue"
-        ASSIGNED = "Assigned"
-        REJECTED = "Rejected"
+#     class TaskScheduleStatus(models.TextChoices):
+#         IN_QUEUE = "In queue"
+#         ASSIGNED = "Assigned"
+#         REJECTED = "Rejected"
 
-    status = models.CharField(TaskScheduleStatus.choices)
+#     status = models.CharField(TaskScheduleStatus.choices)
