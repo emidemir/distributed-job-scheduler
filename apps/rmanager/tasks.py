@@ -43,7 +43,7 @@ def sleep(task_id):
         parameters = list(task.task_parameters.values())
         for i in range(parameters[0]):
             print(f"Sleeping ..{i}..")
-            time.sleep(i)
+            time.sleep(1)
     except: 
         task.status = "Fail"
         task.log.status = "Failed"
